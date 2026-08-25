@@ -92,48 +92,41 @@ export function useBranches() {
   }, [data]);
 
   const addBranch = async (branch: Branch) => {
-    const id = Date.now().toString();
     await addBranchMutation({
       variables: {
         object: {
-          id,
           name: toTitleCase(branch.name),
-          location: toTitleCase(branch.address),
+          location: toTitleCase(branch.location || branch.address || ''),
           manager_id: null, // Set to null to avoid foreign key constraint
-          phone: branch.phone,
-          email: formatEmail(branch.email),
-          is_active: branch.isActive,
+          phone: branch.phone || null,
+          email: branch.email ? formatEmail(branch.email) : null,
+          is_active: branch.isActive !== false,
         },
       },
     });
   };
 
   const updateBranch = async (id: string, branch: Partial<Branch>) => {
-    const SupabaseUpdates: Record<string, unknown> = {};
-    if (branch.name !== undefined) SupabaseUpdates.name = toTitleCase(branch.name);
-    if (branch.address !== undefined) SupabaseUpdates.location = toTitleCase(branch.address);
-    if (branch.phone !== undefined) SupabaseUpdates.phone = branch.phone;
-    if (branch.email !== undefined) SupabaseUpdates.email = formatEmail(branch.email);
-    if (branch.isActive !== undefined) SupabaseUpdates.is_active = branch.isActive;
+    const changes: Record<string, unknown> = {};
+    if (branch.name !== undefined) changes.name = toTitleCase(branch.name);
+    if (branch.location !== undefined || branch.address !== undefined) {
+      changes.location = toTitleCase(branch.location || branch.address || '');
+    }
+    if (branch.phone !== undefined) changes.phone = branch.phone || null;
+    if (branch.email !== undefined) changes.email = branch.email ? formatEmail(branch.email) : null;
+    if (branch.isActive !== undefined) changes.is_active = branch.isActive;
 
     await updateBranchMutation({
       variables: {
-        id,
-        changes: {
-          name: branch.name,
-          location: branch.address,
-          manager_id: null, // Set to null to avoid foreign key constraint
-          phone: branch.phone,
-          email: branch.email,
-          is_active: branch.isActive,
-        },
+        id: parseInt(id, 10) || Number(id),
+        changes,
       },
     });
   };
 
   const deleteBranch = async (id: string) => {
     await deleteBranchMutation({
-      variables: { id },
+      variables: { id: parseInt(id, 10) || Number(id) },
     });
   };
 
