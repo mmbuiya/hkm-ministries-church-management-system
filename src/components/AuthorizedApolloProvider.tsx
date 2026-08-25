@@ -64,8 +64,10 @@ const cache = new InMemoryCache({
 export const client = new ApolloClient({
   link: authLink.concat(httpLink),
   cache,
-  // Disable DevTools in production to avoid overhead
-  connectToDevTools: import.meta.env.DEV,
+  // Configure DevTools
+  devtools: {
+    enabled: import.meta.env.DEV,
+  },
 });
 
 export const AuthorizedApolloProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
