@@ -3,6 +3,7 @@ import { Shield } from 'lucide-react';
 import Sidebar from './Sidebar';
 import Header from './Header';
 import AppRouter from './layout/AppRouter';
+import type { Group } from './GroupsManagementPage';
 import { AttendanceStatus } from './attendanceData';
 import { Transaction } from './financeData';
 import { Member } from './memberData';
