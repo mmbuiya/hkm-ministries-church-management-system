@@ -2,34 +2,6 @@ import React, { useState, useEffect, useRef } from 'react';
 import { Shield } from 'lucide-react';
 import Sidebar from './Sidebar';
 import Header from './Header';
-import DashboardPage from './DashboardPage';
-import MembersPage from './MembersPage';
-import BirthdaysPage from './BirthdaysPage';
-import AddMemberPage from './AddMemberPage';
-import MemberDetailsPage from './MemberDetailsPage';
-import GroupsManagementPage, { Group } from './GroupsManagementPage';
-import AttendanceModule from './AttendanceModule';
-import MarkAttendancePage from './MarkAttendancePage';
-import AddTransactionPage from './AddTransactionPage';
-import SmsBroadcastPage from './SmsBroadcastPage';
-import FinancePage from './FinancePage';
-import EquipmentPage from './EquipmentPage';
-import AddEquipmentPage from './AddEquipmentPage';
-import AddMaintenancePage from './AddMaintenancePage';
-import VisitorsModule from './VisitorsModule';
-import ReportsModule from './ReportsModule';
-import HelpdeskPage from './HelpdeskPage';
-import UsersPage from './UsersPage';
-import AddUserPage from './AddUserPage';
-import SettingsPage from './SettingsPage';
-import AiFeaturesPage from './AiFeaturesPage';
-import BranchesPage from './BranchesPage';
-import AddBranchPage from './AddBranchPage';
-import DataPersonnelManagementPage from './DataPersonnelManagementPage';
-import RecycleBinPage from './RecycleBinPage';
-import PermissionRequestsPage from './PermissionRequestsPage';
-// REMOVED: SuperAdminLogin import (dead code — component was never rendered)
-import UserSessionMonitor from './UserSessionMonitor';
 import AppRouter from './layout/AppRouter';
 import { AttendanceStatus } from './attendanceData';
 import { Transaction } from './financeData';
@@ -79,33 +51,13 @@ const MainLayout: React.FC<MainLayoutProps> = ({ currentUser, onLogout }) => {
     updateMember,
     deleteMember,
   } = useMembers();
-  const {
-    data: visitors,
-    loading: visitorsLoading,
-    addVisitor,
-    updateVisitor,
-    deleteVisitor,
-    addFollowUp,
-    deleteFollowUp,
-  } = useVisitors();
-  const { data: groups, loading: groupsLoading, addGroup, updateGroup, deleteGroup } = useGroups(members);
-  const {
-    data: attendanceRecords,
-    loading: attendanceLoading,
-    batchSaveAttendance,
-    deleteAttendanceRecord,
-  } = useAttendance(members);
-  const {
-    data: transactions,
-    loading: transactionsLoading,
-    addTransaction,
-    updateTransaction,
-    deleteTransaction,
-  } = useTransactions();
+  const { data: visitors, addVisitor, updateVisitor, deleteVisitor, addFollowUp, deleteFollowUp } = useVisitors();
+  const { data: groups, addGroup, updateGroup, deleteGroup } = useGroups(members);
+  const { data: attendanceRecords, batchSaveAttendance, deleteAttendanceRecord } = useAttendance(members);
+  const { data: transactions, addTransaction, updateTransaction, deleteTransaction } = useTransactions();
   const {
     equipment,
     maintenanceRecords,
-    loading: equipmentLoading,
     addEquipment,
     updateEquipment,
     deleteEquipment,
@@ -115,16 +67,15 @@ const MainLayout: React.FC<MainLayoutProps> = ({ currentUser, onLogout }) => {
   } = useEquipment();
   const {
     data: smsRecords,
-    loading: smsLoading,
     addSmsRecord,
     deleteSmsRecord,
     loadMore: loadMoreSms,
     monthsBack: smsMonthsBack,
   } = useSms();
-  const { data: branches, loading: branchesLoading, addBranch, updateBranch, deleteBranch } = useBranches();
-  const { data: recycleBinItems, moveToRecycleBin, removeFromRecycleBin, loading: recycleBinLoading } = useRecycleBin();
+  const { data: branches, addBranch, updateBranch, deleteBranch } = useBranches();
+  const { data: recycleBinItems, moveToRecycleBin, removeFromRecycleBin } = useRecycleBin();
   const { users: allUsers, upsertUser: onSaveOrUpdateUser, deleteUser: onDeleteUser } = useUsers();
-  const { data: permissionRequests, updateRequest, loading: permissionRequestsLoading } = usePermissionRequests();
+  const { data: permissionRequests, updateRequest } = usePermissionRequests();
 
   const { processRetries } = useProvisioningQueue();
 

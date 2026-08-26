@@ -9,6 +9,7 @@ import { MaintenanceRecord } from '../maintenanceData';
 import { Visitor, FollowUp } from '../visitorData';
 import { Branch } from '../branchData';
 import { PermissionRequest } from '../PermissionRequest';
+import { SmsRecord } from '../smsData';
 
 import DashboardPage from '../DashboardPage';
 import MembersPage from '../MembersPage';
@@ -80,10 +81,10 @@ export interface AppRouterProps {
   handleDeleteTransaction: (id: number) => Promise<void>;
   handleStartEditTransaction: (t: Transaction) => void;
 
-  smsRecords: any[];
-  addSmsRecord: any;
-  deleteSmsRecord: any;
-  loadMoreSms: any;
+  smsRecords: SmsRecord[];
+  addSmsRecord: (record: Omit<SmsRecord, 'id'>) => Promise<void>;
+  deleteSmsRecord: (id: number) => Promise<void>;
+  loadMoreSms: () => void;
   smsMonthsBack: number;
 
   equipment: Equipment[];
